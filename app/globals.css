@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+/* Charte reprise d'arlioz.be (thème clair). Le vert est la couleur d'identité d'Education. */
+@theme {
+  --font-sans: var(--font-instrument), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-bricolage), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ink: #ffffff;
+  --color-ink-2: #f3f5f9;
+  --color-surface: #ffffff;
+  --color-dot: #d5dae2;
+  --color-paper: #0b0d12;
+  --color-paper-2: #262a33;
+  --color-muted: #505663;
+  --color-muted-3: #5f6572;
+  --color-orange: #fa7f13;
+  --color-orange-text: #b64e06;
+  --color-blue: #2065cb;
+  --color-blue-text: #1d5bbf;
+  --color-green: #2bbe8d;
+  --color-green-text: #137a5a;
+  --color-line: #0b0d1214;
+  --color-line-3: #0b0d121f;
+  --color-line-5: #0b0d1238;
+
+  --radius-card: 24px;
+  --radius-tile: 14px;
+  --spacing-gutter: clamp(20px, 5.6vw, 80px);
+  --spacing-section: clamp(84px, 11.5vw, 168px);
+  --shadow-card: 0 1px 2px #1018280a, 0 32px 64px -36px #10182833;
+  --ease-out-expo: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+  ::selection {
+    background: #2bbe8d40;
+  }
+  button,
+  summary,
+  a {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: var(--spacing-gutter);
+  }
+
+  .glass {
+    background: #ffffffb8;
+    border: 1px solid #0b0d121a;
+    border-radius: 999px;
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  }
+
+  /* Titres */
+  .h-display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.045em;
+  }
+  .h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(40px, 5.2vw, 76px);
+    line-height: 0.98;
+    letter-spacing: -0.05em;
+  }
+
+  /* Mot mis en avant : serif italique en dégradé */
+  .hl {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.08em;
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    padding-right: 0.08em;
+    background: linear-gradient(100deg, var(--hl));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hl-green { --hl: #1f9d74, #137a5a 55%, #0f6a4e; }
+  .hl-blue { --hl: #2a6fd6, #1d5bbf 55%, #1a4fa8; }
+  .hl-orange { --hl: #e8640a, #d14a08 55%, #c23d0c; }
+
+  /* Boutons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 26px;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 16px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      transform 0.35s var(--ease-out-expo),
+      background-position 0.6s var(--ease-out-expo),
+      border-color 0.2s,
+      box-shadow 0.35s var(--ease-out-expo);
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn svg { width: 16px; height: 16px; transition: transform 0.35s var(--ease-out-expo); }
+  .btn:hover svg { transform: translateX(3px); }
+  .btn-primary {
+    color: #0a0a0c;
+    background: linear-gradient(100deg, #feb613, #fa7f13 45%, #f6601a 80%, #fa7f13);
+    background-size: 200% 100%;
+    box-shadow: 0 8px 18px -12px #f6601a73;
+  }
+  .btn-primary:hover { background-position: 100% 0; box-shadow: 0 12px 24px -12px #f6601a73; }
+  .btn-ghost {
+    color: var(--color-paper);
+    background: #fff;
+    border: 1px solid var(--color-line-3);
+  }
+  .btn-ghost:hover { border-color: var(--color-line-5); }
+
+  /* Petit titre numéroté : « 01 —— POUR QUI » */
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 30px;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted-3);
+  }
+
+  .card {
+    position: relative;
+    overflow: hidden;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line-3);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+  /* Halo de couleur en haut des cartes */
+  .card-tone::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 140px;
+    pointer-events: none;
+    background: radial-gradient(60% 100% at 30% 0, color-mix(in srgb, var(--tone) 14%, transparent), transparent);
+  }
+  .card-tone::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    right: 15%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--tone), transparent);
+  }
+  .tone-green { --tone: var(--color-green); --tone-text: var(--color-green-text); }
+  .tone-blue { --tone: var(--color-blue); --tone-text: var(--color-blue-text); }
+  .tone-orange { --tone: var(--color-orange); --tone-text: var(--color-orange-text); }
+
+  /* Révélation des lignes du titre principal (CSS pur, sans attendre l'hydratation) */
+  .line { display: block; overflow: hidden; padding-bottom: 0.08em; }
+  .line-in { display: block; translate: 0 108%; animation: line-up 1s var(--ease-out-expo) forwards; }
+  .line:nth-child(2) .line-in { animation-delay: 0.1s; }
+  .rise { opacity: 0; animation: rise 0.8s var(--ease-out-expo) forwards; }
+
+  /* FAQ */
+  .faq-item summary { list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-plus { position: relative; flex: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--color-line-5); }
+  .faq-plus::before,
+  .faq-plus::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 10px;
+    height: 1.5px;
+    background: var(--color-paper);
+    translate: -50% -50%;
+  }
+  .faq-plus::after { rotate: 90deg; transition: rotate 0.35s var(--ease-out-expo); }
+  .faq-item[open] .faq-plus::after { rotate: 0deg; }
+}
+
+@keyframes line-up {
+  to { translate: 0 0; }
+}
+@keyframes rise {
+  from { opacity: 0; translate: 0 26px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .line-in { translate: 0 0; }
+  .rise { opacity: 1; }
+}
