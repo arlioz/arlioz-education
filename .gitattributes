@@ -1,0 +1,7 @@
+# LF partout (Prettier endOfLine: lf), même sur Windows avec core.autocrlf=true.
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.ico binary
+*.woff2 binary
+*.ttf binary
