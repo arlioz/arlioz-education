@@ -208,6 +208,7 @@ export const en: SiteContent = {
     label: 'The teacher',
     title: 'A senior who teaches.',
     intro: 'You learn with someone who spent thirty years in IT, and ten passing it on.',
+    schools: 'Schools where Guy has taught',
     member: {
       name: 'Guy Moins',
       role: 'IT architect & GDPR expert',

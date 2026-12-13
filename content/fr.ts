@@ -213,6 +213,7 @@ export const fr: SiteContent = {
     title: 'Un senior qui enseigne.',
     intro:
       'Vous apprenez avec quelqu’un qui a passé trente ans dans l’IT, et dix à le transmettre.',
+    schools: 'Écoles où Guy a enseigné',
     member: {
       name: 'Guy Moins',
       role: 'Architecte IT & expert RGPD',

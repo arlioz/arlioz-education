@@ -2114,6 +2114,10 @@ html.sda-light :is(.rv-d2, .rv-bar.b3) {
   .start-grid-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  /* Only two school logos under Guy's card: larger than arlioz.be's long trust row. */
+  .logo-row-schools {
+    --logo-h: clamp(36px, 3.6vw, 52px);
+  }
   /* The teacher: title and intro on the left, Guy's card on the right. */
   .teacher-grid {
     display: grid;

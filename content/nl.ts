@@ -210,6 +210,7 @@ export const nl: SiteContent = {
     label: 'De docent',
     title: 'Een senior die lesgeeft.',
     intro: 'U leert van iemand die dertig jaar in IT werkte, en er tien jaar over lesgaf.',
+    schools: 'Scholen waar Guy lesgaf',
     member: {
       name: 'Guy Moins',
       role: 'IT-architect & GDPR-expert',

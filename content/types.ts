@@ -136,6 +136,8 @@ export interface SiteContent {
     label: string;
     title: string;
     intro: string;
+    /** Label of the row of school logos under the card. */
+    schools: string;
     member: TeamMember;
   };
   faq: {
