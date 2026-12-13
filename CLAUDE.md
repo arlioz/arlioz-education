@@ -2,46 +2,61 @@
 
 # Arlioz Education
 
-Site vitrine d'Arlioz Education (cours d'informatique, mentorat et revues de code par Guy Moins), branche formation d'Arlioz. Une seule page statique, déployée sur Vercel.
+Site vitrine d'Arlioz Education (cours d'informatique, mentorat et revues de code par Guy Moins), branche formation
+d'Arlioz. Une page par langue (`/fr`, `/en`, `/nl`), déployée sur Vercel.
+
+## Origine du code
+
+Le socle vient du site principal **arlioz-website** (`github.com/arlioz/arlioz-website`, arlioz.be) : `app/globals.css`,
+polices, `components/layout`, `components/motion`, `components/ui`, `lib/`, `proxy.ts`, configuration. Garder ces
+fichiers alignés sur arlioz-website : une correction faite là-bas (accessibilité, animations, sécurité) se reporte ici,
+et inversement. Ce qui est propre à Education :
+
+- `components/sections/` : Hero, Stats, Audience, Path, Teacher, Formats (Faq et Contact viennent d'arlioz.be)
+- `content/` : textes FR/EN/NL et types (`SiteContent` simplifié, sans projets ni pages services)
+- le bloc « Arlioz Education » à la fin de `app/globals.css` (dégradé vert du titre, grilles de trois cartes,
+  section enseignant)
+- `components/ui/EduBadge.tsx` (badge « education » à côté du logo), icônes `GraduationCap` et `School`
+- `lib/site.ts` : URL `education.arlioz.be` ; les pages légales sont celles d'arlioz.be (`site.parent.legal`)
 
 ## Stack
 
-- Next.js 16 (App Router, Turbopack, `cacheComponents`), React 19, TypeScript
-- Tailwind CSS v4 : tokens dans `@theme` de `app/globals.css`, composants (`.btn`, `.card`, `.hl`, `.eyebrow`…) dans `@layer components`
-- Motion (`motion/react`) pour les animations au scroll ; `MotionConfig reducedMotion="user"` dans `components/MotionProvider.tsx`
-- Polices via `next/font/google` dans `app/layout.tsx`
+Next.js 16.5 (App Router, Turbopack, Cache Components, React Compiler), React 19, TypeScript strict, Tailwind CSS v4
+(tokens dans `@theme` de `app/globals.css`), GSAP + Lenis, pnpm 10 (via `corepack pnpm` si pnpm n'est pas installé).
 
 Lire la doc embarquée `node_modules/next/dist/docs/` avant d'utiliser une API Next.js (voir AGENTS.md).
 
 ## Design
 
-Le site reprend la charte d'arlioz.be ; ne pas inventer une autre identité.
-
-- Titres : Bricolage Grotesque 500 (axe `opsz` chargé), letter-spacing ≈ -0.045em
-- Texte : Instrument Sans. Mots mis en avant : Instrument Serif italique en dégradé (`.hl .hl-green|blue|orange`)
-- Labels : JetBrains Mono en capitales (`Eyebrow` : « 01 —— POUR QUI »)
-- Couleurs : `paper` #0b0d12 (texte), `muted` #505663, fonds `ink` #fff / `ink-2` #f3f5f9 en alternance, orange #fa7f13, bleu #2065cb, vert #2bbe8d. Les variantes `*-text` servent au texte coloré (contraste 4.5:1).
-- Le vert est la couleur d'identité d'Education ; le bouton principal reste orange (`.btn-primary`).
-- Mouvement : champ de points du hero (`DotField`), titre révélé ligne par ligne (CSS), apparitions au scroll (`Reveal`), ligne du parcours remplie au scroll (`Journey`). Ne pas ajouter d'autres effets décoratifs.
+- Thème sombre par défaut, clair si l'appareil est en mode clair (`prefers-color-scheme`), sans bouton. Les composants
+  n'utilisent que les tokens de rôle (`ink` = page, `paper` = texte, `line` = filets…). Vérifier les deux thèmes.
+- Code couleur : sur Education le vert (transmettre) mène ; l'orange reste la couleur d'action (bouton principal) ; le
+  bleu sert au RGPD et aux écoles.
+- Animations : reveals en CSS scroll-driven (`rv`, `lm`, `sx-*`, `ln`), GSAP en repli, hero WebGL `ChromaCurrent`. Ne pas
+  ajouter d'effets décoratifs en dehors de ce système.
 
 ## Contenu
 
-Tous les textes sont dans `content/fr.ts`. Ne pas écrire de texte en dur dans les composants. Le contenu de la première passe est provisoire et doit être validé (publics, formats, parcours, FAQ).
+Aucun texte en dur dans les composants : tout est dans `content/fr.ts`, `en.ts`, `nl.ts` (même forme, type
+`SiteContent`). Tout changement de texte se fait dans les trois fichiers. Le néerlandais écrit « GDPR » et vouvoie
+(« u »). Apostrophe typographique (’) partout.
 
-Relire les textes avec le skill antislop (`.claude/skills/detect-ai-slop`) : pas de jargon marketing, verbes simples, majuscule seulement en début de titre.
+Le contenu de la première passe (publics, formats, parcours, FAQ, durée du mentorat) est provisoire et doit être validé.
 
-## Accessibilité
-
-Lien d'évitement, focus visibles, cibles d'au moins 44 px, `prefers-reduced-motion` respecté (CSS et Motion), un seul `h1`, sections liées à leur titre par `aria-labelledby`. Tester à 375 / 768 / 1024 / 1440 px.
+Relire les textes avec le skill antislop (`.claude/skills/detect-ai-slop`). Les tirets cadratins ne servent que de
+séparateurs dans les titres de page et les objets d'e-mail.
 
 ## Commandes
 
 ```bash
-npm run dev     # développement
-npm run build   # build de production (doit passer avant tout commit)
-npm run lint
+corepack pnpm install
+corepack pnpm dev          # http://localhost:3000 (redirige vers /fr, /en ou /nl)
+corepack pnpm build        # doit passer avant tout commit
+corepack pnpm typecheck && corepack pnpm lint && corepack pnpm format:check
 ```
 
 ## Skills du projet
 
-`.claude/skills/` : `frontend-design`, `ui-ux-pro-max` (générateur : `python .claude/skills/ui-ux-pro-max/scripts/search.py "<requête>" --design-system`), `detect-ai-slop`, `remove-ai-slop`, `score-ai-slop` (ces trois-là utilisent `.claude/shared/`).
+`.claude/skills/` : `frontend-design`, `ui-ux-pro-max` (générateur :
+`python .claude/skills/ui-ux-pro-max/scripts/search.py "<requête>" --design-system`), `detect-ai-slop`,
+`remove-ai-slop`, `score-ai-slop` (ces trois-là utilisent `.claude/shared/`).

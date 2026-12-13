@@ -1,0 +1,12 @@
+.next
+node_modules
+pnpm-lock.yaml
+public
+app/fonts
+*.png
+*.webp
+*.ico
+.agents
+.claude
+AGENTS.md
+CLAUDE.md

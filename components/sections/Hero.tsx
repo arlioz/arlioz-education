@@ -1,69 +1,92 @@
-import { fr } from "@/content/fr";
-import { DotField } from "../DotField";
-import { BookingButton } from "../ui";
+import Image from 'next/image';
+import { type SiteContent } from '@/content/types';
+import { type Locale, localePath } from '@/lib/i18n';
+import { site } from '@/lib/site';
+import { ChromaCurrent } from '@/components/motion/ChromaCurrent';
+import { ButtonLink } from '@/components/ui/Button';
+import { mailto } from '@/components/ui/MailLink';
+import { HERO_ID } from '@/components/layout/Header';
 
-const t = fr.hero;
+/** Education leads with green (passing on), then blue; arlioz.be uses orange then blue. */
+const highlight = ['hero-hl-c', 'hero-hl-b'] as const;
 
-export function Hero() {
+export function Hero({ locale, content }: { locale: Locale; content: SiteContent }) {
+  const { hero, teacher } = content;
+  const home = localePath(locale);
+  const guy = teacher.member;
+
   return (
-    <section
-      id="hero"
-      aria-labelledby="hero-title"
-      className="relative flex min-h-[min(100dvh,860px)] flex-col items-center justify-center overflow-clip px-[var(--spacing-gutter)] pt-[140px] pb-[90px] text-center"
-    >
-      <DotField className="absolute inset-0 size-full" />
+    <section id={HERO_ID} aria-labelledby="hero-title" className="relative overflow-clip">
+      <div className="hero relative">
+        <ChromaCurrent className="hero-chroma" lightColors={['#e8640a', '#0a9e8a']} />
+        <div aria-hidden="true" className="hero-veil" />
 
-      <div className="relative z-10 flex flex-col items-center">
-        <p className="glass rise inline-flex items-center gap-3 py-1.5 pr-4 pl-1.5 text-left text-[13px] font-medium sm:pr-[18px] sm:text-[15px]">
-          <span
-            aria-hidden="true"
-            className="grid size-[34px] place-items-center rounded-full bg-linear-135 from-green to-green-text font-display text-[13px] font-semibold text-white"
+        <div className="container-site relative z-[2] flex flex-col items-center gap-[clamp(26px,2.8vw,36px)] text-center">
+          {/* The teacher first: his face above the promise. */}
+          <a
+            href={`${home}#enseignant`}
+            className="intro intro-1 hero-team inline-flex items-center gap-3 rounded-pill border border-line-3 bg-paper/3 py-1.5 pr-4 pl-1.5 text-[15px] font-medium text-paper-2"
           >
-            {t.initials}
-          </span>
-          {t.who}
-        </p>
-
-        <h1
-          id="hero-title"
-          className="h-display mt-11 max-w-[22ch] text-[clamp(40px,5.4vw,78px)] leading-[1.02] lg:max-w-none"
-        >
-          {t.lines.map((segments, i) => (
-            <span key={i} className="line">
-              <span className="line-in lg:whitespace-nowrap">
-                {segments.map((s, j) =>
-                  "hl" in s && s.hl ? (
-                    <em key={j} className={`hl hl-${s.hl}`}>
-                      {s.text}
-                    </em>
-                  ) : (
-                    <span key={j}>{s.text}</span>
-                  ),
-                )}
+            {guy.photo ? (
+              <Image
+                src={guy.photo.src}
+                alt=""
+                width={36}
+                height={36}
+                sizes="36px"
+                quality={85}
+                loading="eager"
+                className="hero-face h-9 w-9 rounded-full object-cover"
+              />
+            ) : (
+              <span
+                aria-hidden="true"
+                className="hero-face flex h-9 w-9 items-center justify-center rounded-full bg-surface-2 font-display text-[13px] text-paper-3"
+              >
+                {guy.initials}
               </span>
+            )}
+            {hero.team}
+          </a>
+
+          <h1
+            id="hero-title"
+            className="hero-title ln-wrap m-0 max-w-[1120px] font-display text-[clamp(40px,5.4vw,84px)] leading-[1.02] font-medium tracking-[-0.045em] text-balance"
+          >
+            {hero.title.map((line, i) => (
+              <span key={line.em} className="ln">
+                <span className={`ln-in ln-${i + 1}`}>
+                  {line.lead}
+                  <em className={`hero-hl ${highlight[i] ?? highlight[0]}`}>{line.em}</em>
+                  {line.tail}
+                </span>
+              </span>
+            ))}
+          </h1>
+
+          <p className="intro intro-3 hero-lead m-0 max-w-[620px] text-lead leading-[1.55] text-paper-2 text-pretty">
+            {hero.lead}
+          </p>
+
+          <div className="intro intro-4 hero-ctas flex flex-wrap justify-center gap-3 pt-2">
+            <ButtonLink href={mailto(hero.callSubject)}>{hero.ctaPrimary}</ButtonLink>
+            <ButtonLink href={`${home}#parcours`} variant="glass">
+              {hero.ctaSecondary}
+            </ButtonLink>
+          </div>
+
+          <a
+            href={site.parent.legal[locale].home}
+            className="intro intro-4 link-u hit label-mono inline-flex items-center gap-2.5 text-muted-2"
+          >
+            <span aria-hidden="true" className="inline-flex gap-1">
+              <span className="h-1.5 w-1.5 rounded-full bg-orange" />
+              <span className="h-1.5 w-1.5 rounded-full bg-blue" />
+              <span className="h-1.5 w-1.5 rounded-full bg-green" />
             </span>
-          ))}
-        </h1>
-
-        <p className="rise mt-7 max-w-[560px] text-[clamp(17px,1.4vw,19px)] text-muted [animation-delay:.35s]">
-          {t.sub}
-        </p>
-
-        <div className="rise mt-10 flex flex-wrap justify-center gap-3 [animation-delay:.5s]">
-          <BookingButton label={t.primary} />
-          <a className="btn btn-ghost" href={t.secondary.href}>
-            {t.secondary.label}
+            {hero.proof}
           </a>
         </div>
-
-        <p className="rise mt-9 flex items-center gap-2.5 font-mono text-xs font-medium tracking-[0.12em] text-muted-3 uppercase [animation-delay:.65s]">
-          <span className="flex gap-1" aria-hidden="true">
-            <i className="size-1.5 rounded-full bg-orange" />
-            <i className="size-1.5 rounded-full bg-blue" />
-            <i className="size-1.5 rounded-full bg-green" />
-          </span>
-          {t.proof}
-        </p>
       </div>
     </section>
   );
